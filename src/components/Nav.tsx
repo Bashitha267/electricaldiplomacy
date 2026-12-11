@@ -1,0 +1,94 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import Logo from "./Logo";
+import { categories } from "@/lib/categories";
+
+export default function Nav() {
+  const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    const on = () => setSolid(window.scrollY > 40);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+          solid || open ? "bg-bg/80 backdrop-blur-md border-b border-white/5" : "bg-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+          <Logo />
+          <nav className="hidden items-center gap-8 text-sm text-muted lg:flex">
+            <Link href="/#solutions" className="hover:text-fg transition-colors">Solutions</Link>
+            <Link href="/#about" className="hover:text-fg transition-colors">About</Link>
+            <Link href="/#contact" className="rounded-full border border-accent/40 px-5 py-2 text-accent hover:bg-accent hover:text-bg transition-colors">
+              Contact
+            </Link>
+          </nav>
+          <button
+            onClick={() => setOpen((o) => !o)}
+            className="relative z-50 flex h-11 w-11 items-center justify-center lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            <span className={`absolute h-0.5 w-6 bg-fg transition-transform ${open ? "rotate-45" : "-translate-y-1.5"}`} />
+            <span className={`absolute h-0.5 w-6 bg-fg transition-opacity ${open ? "opacity-0" : ""}`} />
+            <span className={`absolute h-0.5 w-6 bg-fg transition-transform ${open ? "-rotate-45" : "translate-y-1.5"}`} />
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 overflow-y-auto bg-bg/95 px-6 pb-10 pt-24 backdrop-blur-lg"
+          >
+            <p className="mb-4 text-xs tracking-[0.25em] text-accent uppercase">Solutions</p>
+            <ul className="grid grid-cols-1 gap-1">
+              {categories.map((c, i) => (
+                <motion.li
+                  key={c.slug}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.03 * i }}
+                >
+                  <Link
+                    href={`/solutions/${c.slug}`}
+                    onClick={() => setOpen(false)}
+                    className="flex items-baseline justify-between border-b border-white/5 py-3 text-xl font-medium"
+                  >
+                    {c.title}
+                    <span className="text-xs text-muted">{c.group}</span>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+            <div className="mt-8 flex gap-4 text-sm">
+              <Link href="/#about" onClick={() => setOpen(false)} className="text-muted">About</Link>
+              <Link href="/#contact" onClick={() => setOpen(false)} className="text-accent">Contact</Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
