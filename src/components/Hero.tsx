@@ -16,17 +16,17 @@ export default function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
 
-  const o1 = useTransform(scrollYProgress, [0, 0.16, 0.26], [1, 1, 0]);
-  const y1 = useTransform(scrollYProgress, [0, 0.26], [0, -60]);
-  const o2 = useTransform(scrollYProgress, [0.3, 0.4, 0.55, 0.64], [0, 1, 1, 0]);
-  const y2 = useTransform(scrollYProgress, [0.3, 0.4, 0.64], [40, 0, -40]);
-  const o3 = useTransform(scrollYProgress, [0.72, 0.84, 1], [0, 1, 1]);
-  const y3 = useTransform(scrollYProgress, [0.72, 0.84], [40, 0]);
+  const o1 = useTransform(scrollYProgress, [0, 0.18, 0.28], [1, 1, 0]);
+  const y1 = useTransform(scrollYProgress, [0, 0.28], [0, -48]);
+  const o2 = useTransform(scrollYProgress, [0.28, 0.4, 0.56, 0.68], [0, 1, 1, 0]);
+  const y2 = useTransform(scrollYProgress, [0.28, 0.4, 0.68], [36, 0, -36]);
+  const o3 = useTransform(scrollYProgress, [0.7, 0.84, 1], [0, 1, 1]);
+  const y3 = useTransform(scrollYProgress, [0.7, 0.84], [36, 0]);
   const cue = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
   useEffect(() => {
     const cv = canvas.current;
-    const ctx = cv?.getContext("2d");
+    const ctx = cv?.getContext("2d", { alpha: false });
     if (!cv || !ctx) return;
 
     const mobile = window.matchMedia("(max-width: 768px)").matches;
@@ -38,15 +38,20 @@ export default function Hero() {
     const imgs: (HTMLImageElement | null)[] = new Array(ids.length).fill(null);
     let target = 0;
     let current = 0;
-    let lastDrawn = -1;
+    let lastDrawnKey = -1;
     let raf = 0;
     let dead = false;
 
     const resize = () => {
+      const cw = cv.clientWidth;
+      const ch = cv.clientHeight;
+      if (!cw || !ch) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.min(Math.round(cv.clientWidth * dpr), 1600);
-      cv.height = Math.min(Math.round(cv.clientHeight * dpr), 1600);
-      lastDrawn = -1;
+      const maxDim = mobile ? 1280 : 1920;
+      const scale = Math.min(dpr, maxDim / Math.max(cw, ch));
+      cv.width = Math.max(1, Math.round(cw * scale));
+      cv.height = Math.max(1, Math.round(ch * scale));
+      lastDrawnKey = -1;
     };
 
     const nearest = (i: number) => {
@@ -59,44 +64,79 @@ export default function Hero() {
       return null;
     };
 
-    const draw = (i: number) => {
-      const img = nearest(i);
-      if (!img) return;
+    const paintCover = (img: HTMLImageElement, alpha: number) => {
       const cw = cv.width;
       const ch = cv.height;
       const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
       const w = img.naturalWidth * s;
       const h = img.naturalHeight * s;
+      ctx.globalAlpha = alpha;
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
     };
 
+    const draw = (pos: number) => {
+      const clamped = Math.min(Math.max(pos, 0), ids.length - 1);
+      const floorIdx = Math.floor(clamped);
+      const ceilIdx = Math.min(ids.length - 1, floorIdx + 1);
+      const frac = clamped - floorIdx;
+
+      const baseImg = nearest(floorIdx);
+      if (!baseImg) return;
+      paintCover(baseImg, 1);
+
+      if (frac > 0.01 && ceilIdx !== floorIdx) {
+        const nextImg = imgs[ceilIdx];
+        if (nextImg && nextImg !== baseImg) {
+          paintCover(nextImg, frac);
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
     const loop = () => {
-      current += (target - current) * 0.14;
-      if (Math.abs(target - current) < 0.01) current = target;
-      const i = Math.round(current);
-      if (i !== lastDrawn) {
-        draw(i);
-        lastDrawn = i;
+      current += (target - current) * 0.22;
+      if (Math.abs(target - current) < 0.002) current = target;
+      const key = Math.round(current * 100);
+      if (key !== lastDrawnKey) {
+        draw(current);
+        lastDrawnKey = key;
       }
       raf = requestAnimationFrame(loop);
     };
 
-    // load the first frame immediately, then the rest a few at a time
+    // Prioritize keyframes first (stride 16 -> 8 -> 4 -> 2 -> 1) so scrubbing anywhere is smooth immediately
+    const order: number[] = [];
+    const seen = new Set<number>();
+    for (const stride of [16, 8, 4, 2, 1]) {
+      for (let idx = 0; idx < ids.length; idx += stride) {
+        if (!seen.has(idx)) {
+          seen.add(idx);
+          order.push(idx);
+        }
+      }
+    }
+
     let next = 0;
     const loadOne = () => {
-      if (dead || next >= ids.length) return;
-      const k = next++;
+      if (dead || next >= order.length) return;
+      const k = order[next++];
       const img = new Image();
       img.decoding = "async";
-      img.onload = () => {
+      img.onload = async () => {
+        try {
+          if (img.decode) await img.decode();
+        } catch {
+          // ignore decode error and still use loaded image
+        }
+        if (dead) return;
         imgs[k] = img;
-        lastDrawn = -1;
+        lastDrawnKey = -1;
         loadOne();
       };
       img.onerror = loadOne;
       img.src = frameUrl(ids[k]);
     };
-    for (let c = 0; c < 4; c++) loadOne();
+    for (let c = 0; c < 6; c++) loadOne();
 
     resize();
     window.addEventListener("resize", resize);
@@ -121,8 +161,9 @@ export default function Hero() {
         {/* poster = first frame, paints instantly while the canvas warms up */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={frameUrl(1)} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-        <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden />
+        <canvas ref={canvas} className="absolute inset-0 h-full w-full will-change-transform" aria-hidden />
         <div className="scrim absolute inset-0" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-bg" />
 
         <div className="relative z-10 mx-auto h-full max-w-7xl px-4 sm:px-6">
           <motion.div style={{ opacity: o1, y: y1 }} className="absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
