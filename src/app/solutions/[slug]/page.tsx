@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import SceneCanvas from "@/components/scenes/SceneCanvas";
 import { Contact, Footer } from "@/components/AboutContact";
@@ -41,6 +42,9 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
+            <div className="relative mb-8 aspect-[232/137] w-full max-w-md overflow-hidden rounded-3xl border border-white/15">
+              <Image src={`/cards/${cat.slug}.webp`} alt={`${cat.title} electronics`} fill sizes="(max-width: 1024px) 90vw, 448px" className="object-cover" />
+            </div>
             <p className="text-xs tracking-[0.3em] text-accent uppercase">Overview</p>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{cat.description}</p>
           </div>

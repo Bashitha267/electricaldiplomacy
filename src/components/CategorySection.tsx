@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import SceneCanvas from "./scenes/SceneCanvas";
 import type { Category } from "@/lib/categories";
@@ -21,13 +22,13 @@ export default function CategorySection({ cat, index, total }: { cat: Category; 
             : "bg-gradient-to-r from-bg/90 via-bg/40 to-transparent"
         }`}
       />
-      <div className={`relative z-10 mx-auto flex w-full max-w-7xl px-4 pb-14 pt-28 sm:px-6 lg:pb-0 ${right ? "lg:justify-end" : ""}`}>
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-4 pb-14 pt-28 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pb-0">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.35 }}
+          viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-xl"
+          className={`max-w-xl ${right ? "lg:order-2" : ""}`}
         >
           <p className="flex items-center gap-3 text-xs tracking-[0.25em] uppercase" style={{ color: cat.color }}>
             <span>{String(index + 1).padStart(2, "0")} / {total}</span>
@@ -49,6 +50,26 @@ export default function CategorySection({ cat, index, total }: { cat: Category; 
           >
             Learn more <span aria-hidden>→</span>
           </Link>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92, rotateY: right ? 12 : -12 }}
+          whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformPerspective: 1000, boxShadow: `0 30px 80px -30px ${cat.color}66` }}
+          className={`relative order-first aspect-[232/137] w-full max-w-md overflow-hidden rounded-3xl border border-white/15 ${
+            right ? "lg:order-1 lg:justify-self-start" : "lg:justify-self-end"
+          }`}
+        >
+          <Image
+            src={`/cards/${cat.slug}.webp`}
+            alt={`${cat.title} electronics`}
+            fill
+            sizes="(max-width: 1024px) 90vw, 448px"
+            className="object-cover"
+          />
+          <span className="absolute inset-0 bg-gradient-to-t from-bg/50 to-transparent" />
         </motion.div>
       </div>
     </section>
