@@ -35,7 +35,7 @@ export default function Nav() {
           <Logo />
           <nav className="hidden items-center gap-8 text-sm text-muted lg:flex">
             <Link href="/#solutions" className="hover:text-fg transition-colors">Solutions</Link>
-            <Link href="/#about" className="hover:text-fg transition-colors">About</Link>
+            <Link href="/about" className="hover:text-fg transition-colors">About</Link>
             <Link
               href="/#contact"
               className="rounded-full border border-accent/40 bg-accent/10 px-5 py-2 font-medium text-accent transition hover:bg-accent hover:text-bg"
@@ -86,7 +86,7 @@ export default function Nav() {
               ))}
             </ul>
             <div className="mt-8 flex gap-4 text-sm">
-              <Link href="/#about" onClick={() => setOpen(false)} className="text-muted">About</Link>
+              <Link href="/about" onClick={() => setOpen(false)} className="text-muted">About</Link>
               <Link href="/#contact" onClick={() => setOpen(false)} className="text-accent">Contact</Link>
             </div>
           </motion.div>

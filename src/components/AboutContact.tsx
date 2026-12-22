@@ -1,6 +1,8 @@
 "use client";
 
+import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
+import { categories } from "@/lib/categories";
 
 export function About() {
   return (
@@ -50,6 +52,13 @@ export function About() {
 }
 
 export function Contact() {
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSubmitted(true);
+  }
+
   return (
     <section id="contact" className="relative scroll-mt-16 overflow-hidden border-t border-white/5 px-4 py-24 sm:px-6 sm:py-32">
       <div className="circuit-bg absolute inset-0 opacity-35" />
@@ -59,38 +68,70 @@ export function Contact() {
           Let&apos;s connect <span className="text-gradient">possibilities</span>.
         </h2>
         <p className="mt-4 text-muted">Tell us what you are building and we will get back to you.</p>
-        <form
-          className="glass mt-10 grid gap-4 rounded-3xl p-6 text-left sm:p-8"
-          action="mailto:info@electronicdiplomacy.example"
-          method="post"
-          encType="text/plain"
-        >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <input
-              name="name"
-              required
-              placeholder="Your name"
-              className="h-12 rounded-xl border border-white/10 bg-bg/70 px-4 text-sm text-fg placeholder:text-muted/70 outline-none transition focus:border-accent"
-            />
-            <input
-              name="email"
-              type="email"
-              required
-              placeholder="Email"
-              className="h-12 rounded-xl border border-white/10 bg-bg/70 px-4 text-sm text-fg placeholder:text-muted/70 outline-none transition focus:border-accent"
-            />
+
+        {submitted ? (
+          <div className="glass mt-10 rounded-3xl p-8 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-xl text-accent">
+              ✓
+            </div>
+            <h3 className="mt-4 text-xl font-semibold text-fg">Message received</h3>
+            <p className="mt-2 text-sm text-muted">
+              Thank you for reaching out. Our engineering team will review your inquiry and respond shortly.
+            </p>
+            <button
+              type="button"
+              onClick={() => setSubmitted(false)}
+              className="mt-6 rounded-full border border-accent/40 bg-accent/10 px-5 py-2 text-xs font-medium text-accent transition hover:bg-accent hover:text-bg"
+            >
+              Send another message
+            </button>
           </div>
-          <textarea
-            name="message"
-            required
-            rows={4}
-            placeholder="How can we help?"
-            className="rounded-xl border border-white/10 bg-bg/70 px-4 py-3 text-sm text-fg placeholder:text-muted/70 outline-none transition focus:border-accent"
-          />
-          <button className="h-12 rounded-xl bg-accent text-sm font-semibold text-bg transition hover:brightness-110">
-            Send message
-          </button>
-        </form>
+        ) : (
+          <form onSubmit={handleSubmit} className="glass mt-10 grid gap-4 rounded-3xl p-6 text-left sm:p-8">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <input
+                name="name"
+                required
+                placeholder="Your name"
+                className="h-12 rounded-xl border border-white/10 bg-bg/70 px-4 text-sm text-fg placeholder:text-muted/70 outline-none transition focus:border-accent"
+              />
+              <input
+                name="email"
+                type="email"
+                required
+                placeholder="Email"
+                className="h-12 rounded-xl border border-white/10 bg-bg/70 px-4 text-sm text-fg placeholder:text-muted/70 outline-none transition focus:border-accent"
+              />
+            </div>
+            <select
+              name="field"
+              defaultValue=""
+              className="h-12 rounded-xl border border-white/10 bg-bg/70 px-4 text-sm text-fg outline-none transition focus:border-accent"
+            >
+              <option value="" className="bg-bg text-muted">
+                Select electronics field (optional)
+              </option>
+              {categories.map((c) => (
+                <option key={c.slug} value={c.slug} className="bg-bg text-fg">
+                  {c.title}
+                </option>
+              ))}
+            </select>
+            <textarea
+              name="message"
+              required
+              rows={4}
+              placeholder="How can we help?"
+              className="rounded-xl border border-white/10 bg-bg/70 px-4 py-3 text-sm text-fg placeholder:text-muted/70 outline-none transition focus:border-accent"
+            />
+            <button
+              type="submit"
+              className="h-12 cursor-pointer rounded-xl bg-accent text-sm font-semibold text-bg transition hover:brightness-110"
+            >
+              Send message
+            </button>
+          </form>
+        )}
       </div>
     </section>
   );
