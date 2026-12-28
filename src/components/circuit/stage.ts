@@ -18,10 +18,11 @@ export function createStage(canvas: HTMLCanvasElement, start: number): CircuitSt
   const small = window.matchMedia("(max-width: 1023px)").matches;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.75 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false; // redrawn only while the build is moving
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -51,8 +52,13 @@ export function createStage(canvas: HTMLCanvasElement, start: number): CircuitSt
   let last = 0;
   let time = 0;
 
+  let shadowAt = NaN;
   const draw = () => {
     board.update(current, time);
+    if (Math.abs(current - shadowAt) > 0.002 || Number.isNaN(shadowAt)) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowAt = current;
+    }
 
     // low angle while the layers are apart, higher once there is a finished board to look at
     const closed = ramp(current, 3.4, 4.3);
