@@ -22,3 +22,9 @@ To change the clip: `scripts/extract-hero-frames.sh new.mp4 [frames_to_skip_at_s
 
 ## Category card images
 `public/cards/<slug>.webp`, one per field. Replace any file with a higher-resolution image of the same name (16:9-ish, about 1200px wide) to upgrade it.
+
+## Circuit section (built on scroll)
+`src/components/CircuitBuild.tsx` holds the seven steps of text and the scroll logic. The 3D board is drawn in code, with no model files:
+- `src/components/circuit/layout.ts`: where parts, pads, traces and holes sit
+- `src/components/circuit/board.ts`: layers, components and what happens at each scroll position
+- `src/components/circuit/stage.ts`: camera, lights and rendering
