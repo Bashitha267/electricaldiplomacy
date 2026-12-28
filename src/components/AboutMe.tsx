@@ -36,6 +36,7 @@ export default function AboutMe() {
     <section
       ref={section}
       id="about-me"
+      data-crosshair
       aria-labelledby="about-me-title"
       className="relative overflow-hidden lg:flex lg:h-[100svh] lg:max-h-[1080px] lg:min-h-[640px] lg:items-center"
     >
