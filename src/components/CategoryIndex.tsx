@@ -12,7 +12,7 @@ export default function CategoryIndex() {
         <div>
           <p className="text-xs font-medium tracking-[0.3em] text-accent uppercase">Solutions</p>
           <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
-            One company, <span className="text-gradient">fourteen</span> electronics fields.
+            One company, <span className="text-accent">fourteen</span> electronics fields.
           </h2>
         </div>
         <p className="max-w-sm text-sm text-muted">

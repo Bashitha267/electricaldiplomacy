@@ -16,7 +16,7 @@ export function About() {
         >
           <p className="text-xs font-medium tracking-[0.3em] text-accent uppercase">About us</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
-            Electronics that <span className="text-gradient">connect</span> people, machines and ideas.
+            Electronics that <span className="text-accent">connect</span> people, machines and ideas.
           </h2>
         </motion.div>
         <motion.div
@@ -65,7 +65,7 @@ export function Contact() {
       <div className="relative mx-auto max-w-2xl text-center">
         <p className="text-xs font-medium tracking-[0.3em] text-accent uppercase">Contact</p>
         <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
-          Let&apos;s connect <span className="text-gradient">possibilities</span>.
+          Let&apos;s connect <span className="text-accent">possibilities</span>.
         </h2>
         <p className="mt-4 text-muted">Tell us what you are building and we will get back to you.</p>
 
@@ -106,7 +106,7 @@ export function Contact() {
             <select
               name="field"
               defaultValue=""
-              className="h-12 rounded-xl border border-white/10 bg-bg/70 px-4 text-sm text-fg outline-none transition focus:border-accent"
+              className="h-12 w-full min-w-0 rounded-xl border border-white/10 bg-bg/70 px-4 text-sm text-fg outline-none transition focus:border-accent"
             >
               <option value="" className="bg-bg text-muted">
                 Select electronics field (optional)

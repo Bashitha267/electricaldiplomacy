@@ -103,7 +103,7 @@ export default function CircuitBuild() {
 
           <div className="px-4 pb-8 sm:px-6 lg:px-0 lg:pb-0">
             <h2 id="circuit-title" className="max-w-md text-2xl leading-tight font-semibold tracking-tight sm:text-4xl lg:text-5xl lg:leading-[1.08]">
-              A circuit, built <span className="text-gradient">layer by layer</span>
+              A circuit, built <span className="text-accent">layer by layer</span>
             </h2>
 
             {/* every step shares one grid cell, so the text never changes the layout height */}

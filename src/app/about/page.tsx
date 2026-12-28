@@ -41,7 +41,7 @@ export default function AboutPage() {
           </Link>
           <p className="mt-6 text-xs font-medium tracking-[0.3em] text-accent uppercase">Who we are</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-            Engineering <span className="text-gradient">dependable</span> electronics across fourteen fields.
+            Engineering <span className="text-accent">dependable</span> electronics across fourteen fields.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Electronic Diplomacy bridges complex hardware engineering and real-world reliability—delivering custom systems from concept and PCB design to firmware and mobile control.
@@ -56,7 +56,7 @@ export default function AboutPage() {
           <div>
             <p className="text-xs font-medium tracking-[0.3em] text-accent uppercase">How we work</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              End-to-end <span className="text-gradient">engineering</span>.
+              End-to-end <span className="text-accent">engineering</span>.
             </h2>
           </div>
           <Link
