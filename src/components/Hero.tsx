@@ -22,6 +22,10 @@ export default function Hero() {
   const y2 = useTransform(scrollYProgress, [0.28, 0.4, 0.68], [36, 0, -36]);
   const o3 = useTransform(scrollYProgress, [0.7, 0.84, 1], [0, 1, 1]);
   const y3 = useTransform(scrollYProgress, [0.7, 0.84], [36, 0]);
+  // a faded-out caption must not cover the buttons of the one that is showing
+  const shown = (o: number) => (o > 0.02 ? "visible" : "hidden");
+  const v1 = useTransform(o1, shown);
+  const v3 = useTransform(o3, shown);
   const cue = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
   useEffect(() => {
@@ -166,7 +170,7 @@ export default function Hero() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-bg" />
 
         <div className="relative z-10 mx-auto h-full max-w-7xl px-4 sm:px-6">
-          <motion.div style={{ opacity: o1, y: y1 }} className="absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
+          <motion.div style={{ opacity: o1, y: y1, visibility: v1 }} className="absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
             <p className="mb-4 text-xs tracking-[0.3em] text-accent uppercase">Electronic Diplomacy</p>
             <h1 className="max-w-4xl text-[2.6rem] leading-[1.02] font-semibold tracking-tight sm:text-6xl lg:text-8xl">
               Connecting <span className="text-gradient">Possibilities</span>
@@ -191,7 +195,7 @@ export default function Hero() {
             </h2>
           </motion.div>
 
-          <motion.div style={{ opacity: o3, y: y3 }} className="absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
+          <motion.div style={{ opacity: o3, y: y3, visibility: v3 }} className="absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
             <p className="mb-3 text-xs tracking-[0.3em] text-accent uppercase">Engineered to last</p>
             <h2 className="max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
               Electronics that <span className="text-gradient">don&apos;t flinch</span>.

@@ -74,6 +74,33 @@ body {
 }
 @keyframes dash { to { stroke-dashoffset: 0; } }
 
+/* Crosshair pointer (see components/Crosshair.tsx) */
+html.crosshair-on, html.crosshair-on * { cursor: none !important; }
+.crosshair {
+  position: fixed;
+  left: -24px;
+  top: -24px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+.crosshair[data-visible="true"] { opacity: 1; }
+/* the dark outline keeps it visible on light buttons and bright video frames */
+.crosshair svg {
+  display: block;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000);
+}
+.crosshair-ring, .crosshair-arm { transition: transform 0.18s ease-out, stroke 0.18s ease-out; }
+.crosshair-dot { fill: var(--accent); stroke: none; }
+.crosshair[data-lock="true"] svg { stroke: #fff; }
+.crosshair[data-lock="true"] .crosshair-dot { fill: #fff; }
+.crosshair[data-lock="true"] .crosshair-ring { transform: scale(1.4); }
+.crosshair[data-lock="true"] .crosshair-arm { transform: scale(1.2); }
+.crosshair[data-down="true"] .crosshair-ring { transform: scale(0.7); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
