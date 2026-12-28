@@ -42,6 +42,9 @@ const steps = [
   },
 ];
 
+/** Build position where each step has finished, so every swipe lands on a completed layer. */
+const rests = [0, 1.7, 2.92, 3.97, 4.85, 5.93, 7];
+
 /** Scroll-built circuit board: the 3D board on the left, the step being built on the right. */
 export default function CircuitBuild() {
   const section = useRef<HTMLElement>(null);
@@ -93,7 +96,7 @@ export default function CircuitBuild() {
   }, [scrollYProgress]);
 
   return (
-    <section ref={section} id="circuit" className="relative h-[620svh] w-full" aria-labelledby="circuit-title">
+    <section ref={section} id="circuit" data-steps={rests.map((s) => s / steps.length).join(",")} className="relative h-[520svh] w-full" aria-labelledby="circuit-title">
       <div className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_28%_50%,#0c1c33_0%,transparent_58%)]" aria-hidden />
         <div className="relative mx-auto flex h-full max-w-7xl flex-col pt-16 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-6 lg:px-6">

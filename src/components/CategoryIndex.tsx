@@ -10,7 +10,7 @@ export default function CategoryIndex() {
     <section id="solutions" className="relative mx-auto max-w-7xl scroll-mt-16 px-4 py-20 sm:px-6 sm:py-28">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-medium tracking-[0.3em] text-accent uppercase">Solutions</p>
+          <p className="text-xs font-medium tracking-[0.3em] text-accent uppercase">Services</p>
           <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
             One company, <span className="text-accent">fourteen</span> electronics fields.
           </h2>

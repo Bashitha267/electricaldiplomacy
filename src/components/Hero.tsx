@@ -160,7 +160,7 @@ export default function Hero() {
   }, [scrollYProgress]);
 
   return (
-    <section ref={section} className="relative h-[420svh] w-full md:h-[480svh]">
+    <section ref={section} data-steps="0,0.48,1" className="relative h-[320svh] w-full">
       <div className="sticky top-0 h-[100svh] min-h-[520px] w-full overflow-hidden bg-bg">
         {/* poster = first frame, paints instantly while the canvas warms up */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -180,7 +180,7 @@ export default function Hero() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#solutions" className="rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg transition hover:brightness-110">
-                Explore solutions
+                Explore services
               </a>
               <a href="#contact" className="rounded-full border border-white/25 px-7 py-3.5 text-sm transition hover:border-accent hover:text-accent">
                 Talk to us

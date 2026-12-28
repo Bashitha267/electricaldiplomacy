@@ -45,7 +45,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         </div>
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-14 pt-32 sm:px-6">
           <Link href="/#solutions" className="inline-flex items-center gap-2 text-xs tracking-[0.25em] text-muted uppercase transition hover:text-accent">
-            <span aria-hidden>←</span> All solutions
+            <span aria-hidden>←</span> All services
           </Link>
           <p className="mt-6 flex items-center gap-2.5 text-xs font-medium tracking-[0.25em] uppercase" style={{ color: cat.color }}>
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: cat.color }} />

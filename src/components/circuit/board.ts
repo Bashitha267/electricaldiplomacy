@@ -442,7 +442,7 @@ export function createBoard(): CircuitBoard {
     const open = GAP * (1 - press);
     const at = { ground: Y.ground + open, prepreg: Y.prepreg + open * 2, copper: Y.copper + open * 2.02 };
 
-    const tCore = span(s, -0.4, 0.55);
+    const tCore = span(s, -0.6, 0);
     core.position.y = mix(-0.9, 0, tCore);
     drop(ground, at.ground, span(s, 0.85, 1.55));
     drop(prepreg, at.prepreg, span(s, 1.8, 2.25));
