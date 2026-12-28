@@ -1,12 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { Saira } from "next/font/google";
 import { motion, useScroll, useTransform, type MotionValue, type Variants } from "framer-motion";
 import { profile } from "@/lib/profile";
-
-// wide, engineered letterforms, used only for the name
-const display = Saira({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const stagger: Variants = { show: { transition: { staggerChildren: 0.12 } } };
@@ -72,7 +68,7 @@ export default function AboutMe() {
           <motion.p variants={fade} className="text-lg text-accent sm:text-xl">
             About me
           </motion.p>
-          <h2 id="about-me-title" className={`${display.className} mt-3 leading-[1.02] tracking-tight`}>
+          <h2 id="about-me-title" className="mt-3 leading-[1.02] tracking-tight">
             <span className="block overflow-hidden pb-1">
               <motion.span variants={rise} className="block text-2xl font-light text-fg/80 sm:text-4xl">
                 Hi, I&apos;m
@@ -82,7 +78,6 @@ export default function AboutMe() {
               <motion.span
                 variants={rise}
                 className="block text-[clamp(2.4rem,10.5vw,4rem)] font-semibold text-balance lg:text-[clamp(3rem,5vw,4.75rem)]"
-                style={{ fontVariationSettings: '"wdth" 118' }}
               >
                 {profile.name}
               </motion.span>

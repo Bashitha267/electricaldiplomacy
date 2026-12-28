@@ -173,7 +173,7 @@ export default function Hero() {
           <motion.div style={{ opacity: o1, y: y1, visibility: v1 }} className="absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
             <p className="mb-4 text-xs tracking-[0.3em] text-accent uppercase">Electronic Diplomacy</p>
             <h1 className="max-w-4xl text-[2.6rem] leading-[1.02] font-semibold tracking-tight sm:text-6xl lg:text-8xl">
-              Connecting <span className="text-gradient">Possibilities</span>
+              Connecting <span className="text-accent">Possibilities</span>
             </h1>
             <p className="mt-5 max-w-xl text-base text-fg/80 sm:text-lg">
               Sensors, radar, drones, power, batteries and smart systems: electronics engineered for defense, safety, health and the world around us.
@@ -191,14 +191,14 @@ export default function Hero() {
           <motion.div style={{ opacity: o2, y: y2 }} className="pointer-events-none absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
             <p className="mb-3 text-xs tracking-[0.3em] text-accent uppercase">Tested under pressure</p>
             <h2 className="max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
-              Built for the <span className="text-gradient">toughest conditions</span>.
+              Built for the <span className="text-accent">toughest conditions</span>.
             </h2>
           </motion.div>
 
           <motion.div style={{ opacity: o3, y: y3, visibility: v3 }} className="absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
             <p className="mb-3 text-xs tracking-[0.3em] text-accent uppercase">Engineered to last</p>
             <h2 className="max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
-              Electronics that <span className="text-gradient">don&apos;t flinch</span>.
+              Electronics that <span className="text-accent">don&apos;t flinch</span>.
             </h2>
             <a href="#solutions" className="mt-6 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg transition hover:brightness-110">
               See all 14 fields ↓

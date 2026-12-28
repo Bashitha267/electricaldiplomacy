@@ -49,9 +49,12 @@ export default function Nav() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
-            <span className={`absolute h-0.5 w-6 bg-fg transition-transform ${open ? "rotate-45" : "-translate-y-1.5"}`} />
-            <span className={`absolute h-0.5 w-6 bg-fg transition-opacity ${open ? "opacity-0" : ""}`} />
-            <span className={`absolute h-0.5 w-6 bg-fg transition-transform ${open ? "-rotate-45" : "translate-y-1.5"}`} />
+            {/* drawn with strokes, not backgrounds, so night-mode browsers keep it visible */}
+            <svg viewBox="0 0 24 24" className="h-6 w-6 text-fg" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M0 6H24" className={`origin-center transition-transform ${open ? "translate-y-1.5 rotate-45" : ""}`} style={{ transformBox: "fill-box" }} />
+              <path d="M0 12H24" className={`transition-opacity ${open ? "opacity-0" : ""}`} />
+              <path d="M0 18H24" className={`origin-center transition-transform ${open ? "-translate-y-1.5 -rotate-45" : ""}`} style={{ transformBox: "fill-box" }} />
+            </svg>
           </button>
         </div>
       </header>
