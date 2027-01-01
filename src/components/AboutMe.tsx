@@ -30,7 +30,10 @@ export default function AboutMe() {
   const { scrollYProgress } = useScroll({ target: section, offset: ["start end", "end start"] });
   const { scrollYProgress: reading } = useScroll({ target: bio, offset: ["start 0.92", "end 0.78"] });
   const scale = useTransform(scrollYProgress, [0, 0.55], [1.14, 1]);
-  const words = profile.bio.split(" ");
+  const paragraphs = profile.bio.map((p) => p.split(" "));
+  const total = paragraphs.reduce((n, p) => n + p.length, 0);
+  // how many words come before each paragraph
+  const before = paragraphs.map((_, i) => paragraphs.slice(0, i).reduce((n, p) => n + p.length, 0));
 
   return (
     <section
@@ -38,7 +41,7 @@ export default function AboutMe() {
       id="about-me"
       data-crosshair
       aria-labelledby="about-me-title"
-      className="relative overflow-hidden lg:flex lg:h-[100svh] lg:max-h-[1080px] lg:min-h-[640px] lg:items-center"
+      className="relative overflow-hidden lg:flex lg:min-h-[100svh] lg:items-center"
     >
       <div className="relative h-[62svh] max-h-[760px] min-h-[420px] overflow-hidden lg:absolute lg:inset-0 lg:h-full lg:max-h-none">
         <motion.div style={{ scale }} className="absolute inset-0 origin-[50%_35%] motion-reduce:!transform-none lg:origin-[78%_40%]">
@@ -58,27 +61,22 @@ export default function AboutMe() {
         <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-bg via-bg/75 to-transparent lg:block" />
       </div>
 
-      <div className="relative mx-auto -mt-14 w-full max-w-7xl px-4 pb-20 sm:px-6 lg:mt-0 lg:pb-0">
+      <div className="relative mx-auto -mt-14 w-full max-w-7xl px-4 pb-20 sm:px-6 lg:mt-0 lg:py-24">
         <motion.div
           variants={stagger}
           initial="hide"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-          className="max-w-xl lg:w-[46%]"
+          viewport={{ once: true, amount: 0.15 }}
+          className="max-w-2xl lg:w-[54%]"
         >
           <motion.p variants={fade} className="text-lg text-accent sm:text-xl">
-            About me
+            About our founder
           </motion.p>
           <h2 id="about-me-title" className="mt-3 leading-[1.02] tracking-tight">
-            <span className="block overflow-hidden pb-1">
-              <motion.span variants={rise} className="block text-2xl font-light text-fg/80 sm:text-4xl">
-                Hi, I&apos;m
-              </motion.span>
-            </span>
             <span className="block overflow-hidden pb-2">
               <motion.span
                 variants={rise}
-                className="block text-[clamp(2.4rem,10.5vw,4rem)] font-semibold text-balance lg:text-[clamp(3rem,5vw,4.75rem)]"
+                className="block text-[clamp(2rem,8.5vw,3.25rem)] font-semibold text-balance lg:text-[clamp(2.25rem,3.4vw,3.25rem)]"
               >
                 {profile.name}
               </motion.span>
@@ -88,19 +86,23 @@ export default function AboutMe() {
           <motion.p variants={fade} className="mt-5 text-lg font-medium sm:text-xl">
             {profile.role}
           </motion.p>
-          <p ref={bio} className="mt-4 text-lg leading-relaxed sm:text-xl">
-            {words.map((w, i) => (
-              <Word key={i} progress={reading} range={[i / words.length, (i + 1) / words.length]}>
-                {w}
-              </Word>
+          <div ref={bio} className="mt-4 space-y-4 text-base leading-relaxed">
+            {paragraphs.map((words, p) => (
+              <p key={p}>
+                {words.map((w, i) => (
+                  <Word key={i} progress={reading} range={[(before[p] + i) / total, (before[p] + i + 1) / total]}>
+                    {w}
+                  </Word>
+                ))}
+              </p>
             ))}
-          </p>
+          </div>
           <motion.a
             variants={fade}
             href="#contact"
             className="mt-8 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg transition hover:brightness-110"
           >
-            Work with me
+            Work with us
           </motion.a>
         </motion.div>
       </div>

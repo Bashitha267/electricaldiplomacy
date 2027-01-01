@@ -23,7 +23,7 @@ function readStops() {
   let exit = 0;
   document.querySelectorAll<HTMLElement>("[data-steps]").forEach((el) => {
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const travel = el.offsetHeight - window.innerHeight;
+    const travel = Math.max(0, el.offsetHeight - window.innerHeight);
     for (const p of (el.dataset.steps ?? "").split(",")) stops.push(Math.round(top + travel * Number(p)));
     exit = Math.round(top + el.offsetHeight);
   });

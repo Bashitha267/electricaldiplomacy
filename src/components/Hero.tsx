@@ -7,6 +7,33 @@ import { motion, useScroll, useTransform } from "framer-motion";
 const TOTAL_FRAMES = 111;
 const frameUrl = (n: number) => `/hero/f_${String(n).padStart(3, "0")}.webp`;
 
+const TITLE = ["Connecting", "Possibilities"];
+const INTRO =
+  "Sensors, radar, drones, power, batteries and smart systems: electronics engineered for defense, safety, health and the world around us.";
+/** Seconds between one letter lighting up and the next. */
+const LETTER_STEP = 0.018;
+
+/** Text that lights up one letter at a time. `start` is the number of letters that play before it. */
+function Letters({ text, start }: { text: string; start: number }) {
+  let n = start;
+  return (
+    <>
+      {text.split(" ").map((word, w) => (
+        <span key={w}>
+          {w > 0 && " "}
+          <span className="inline-block whitespace-nowrap">
+            {[...word].map((ch, i) => (
+              <span key={i} className="letter" style={{ animationDelay: `${0.2 + n++ * LETTER_STEP}s` }}>
+                {ch}
+              </span>
+            ))}
+          </span>
+        </span>
+      ))}
+    </>
+  );
+}
+
 /**
  * Scroll-scrubbed hero: the video is pre-extracted into frames and the page scroll
  * position picks which frame is painted on a sticky full-screen canvas.
@@ -26,6 +53,8 @@ export default function Hero() {
   const shown = (o: number) => (o > 0.02 ? "visible" : "hidden");
   const v1 = useTransform(o1, shown);
   const v3 = useTransform(o3, shown);
+  // the two longer messages need the video dimmed behind them
+  const dim = useTransform([o2, o3], ([a, b]: number[]) => Math.max(a, b));
   const cue = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
   useEffect(() => {
@@ -167,16 +196,25 @@ export default function Hero() {
         <img src={frameUrl(1)} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         <canvas ref={canvas} className="absolute inset-0 h-full w-full will-change-transform" aria-hidden />
         <div className="scrim absolute inset-0" />
+        <motion.div style={{ opacity: dim }} className="absolute inset-0 bg-bg/55" aria-hidden />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-bg" />
 
         <div className="relative z-10 mx-auto h-full max-w-7xl px-4 sm:px-6">
           <motion.div style={{ opacity: o1, y: y1, visibility: v1 }} className="absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
-            <p className="mb-4 text-xs tracking-[0.3em] text-accent uppercase">Electronic Diplomacy</p>
-            <h1 className="max-w-4xl text-[2.6rem] leading-[1.02] font-semibold tracking-tight sm:text-6xl lg:text-8xl">
-              Connecting <span className="text-accent">Possibilities</span>
+            {/* set like the wordmark in the logo */}
+            <p className="mb-3 text-[15px] font-semibold tracking-tight">
+              electronic <span className="text-accent">diplomacy</span>
+            </p>
+            <h1 aria-label={TITLE.join(" ")} className="text-[length:min(7.1vw,5.5rem)] leading-[1.1] font-semibold tracking-tight whitespace-nowrap">
+              <span aria-hidden>
+                <Letters text={TITLE[0]} start={0} /> <span className="text-accent"><Letters text={TITLE[1]} start={TITLE[0].length} /></span>
+              </span>
             </h1>
-            <p className="mt-5 max-w-xl text-base text-fg/80 sm:text-lg">
-              Sensors, radar, drones, power, batteries and smart systems: electronics engineered for defense, safety, health and the world around us.
+            <p className="mt-5 max-w-3xl text-xl leading-snug text-fg/90 sm:text-2xl lg:text-3xl">
+              <span className="sr-only">{INTRO}</span>
+              <span aria-hidden>
+                <Letters text={INTRO} start={TITLE.join("").length} />
+              </span>
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#solutions" className="rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg transition hover:brightness-110">
@@ -188,18 +226,28 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          <motion.div style={{ opacity: o2, y: y2 }} className="pointer-events-none absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
-            <p className="mb-3 text-xs tracking-[0.3em] text-accent uppercase">Tested under pressure</p>
-            <h2 className="max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
-              Built for the <span className="text-accent">toughest conditions</span>.
+          <motion.div style={{ opacity: o2, y: y2 }} className="pointer-events-none absolute inset-x-4 bottom-16 sm:inset-x-6 sm:bottom-24">
+            <h2 className="max-w-4xl text-2xl leading-[1.15] font-semibold tracking-tight uppercase sm:text-4xl lg:text-5xl">
+              We are not a traditional <span className="text-accent">product development contractor</span>
             </h2>
+            <div className="mt-4 max-w-2xl space-y-3 text-base leading-relaxed text-fg/90 sm:text-lg">
+              <p>
+                This is hard work. It’s about solving hard problems in hard mode. And this path isn’t for everyone. But if you’re ready to move
+                from traditional capabilities and walk through modernized work environment with faster responses this is the place.
+              </p>
+              <p>Join us if the work is challenging. The mission matters. And the opportunity is yours.</p>
+            </div>
           </motion.div>
 
-          <motion.div style={{ opacity: o3, y: y3, visibility: v3 }} className="absolute inset-x-4 bottom-24 sm:inset-x-6 sm:bottom-28">
-            <p className="mb-3 text-xs tracking-[0.3em] text-accent uppercase">Engineered to last</p>
-            <h2 className="max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
-              Electronics that <span className="text-accent">don&apos;t flinch</span>.
+          <motion.div style={{ opacity: o3, y: y3, visibility: v3 }} className="absolute inset-x-4 bottom-16 sm:inset-x-6 sm:bottom-24">
+            <h2 className="max-w-4xl text-3xl leading-[1.1] font-semibold tracking-tight uppercase sm:text-5xl">
+              We are built <span className="text-accent">different</span>
             </h2>
+            <p className="mt-3 text-lg font-medium text-accent sm:text-2xl">Shape your Future with Electronic Diplomacy</p>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-fg/90 sm:text-lg">
+              We deliver end to end high-volume manufacturing of conventional and next-generation products, powering critical power, defense and
+              any other applications. Backed by dedicated production infrastructure built to manufacture at large scale.
+            </p>
             <a href="#solutions" className="mt-6 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg transition hover:brightness-110">
               See all 14 fields ↓
             </a>

@@ -77,6 +77,10 @@ body {
   from { transform: translateY(-100%); }
   to { transform: translateY(100%); }
 }
+/* Hero letters light up one after another (see components/Hero.tsx) */
+.letter { animation: letter 0.45s ease-out both; }
+@keyframes letter { from { opacity: 0.12; } }
+
 @keyframes dash { to { stroke-dashoffset: 0; } }
 
 /* Crosshair pointer (see components/Crosshair.tsx) */
@@ -109,6 +113,7 @@ html.crosshair-on, html.crosshair-on * { cursor: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
